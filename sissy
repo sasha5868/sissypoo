@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Be My Galentine 💘</title>
+  <meta name="description" content="A dreamy goth Galentine invite with falling roses and a Spanglish love note." />
+  <style>
+    :root{
+      --bg0:#07040a;
+      --bg1:#12071a;
+      --ink:#f6eaf7;
+      --muted:#cdb6d2;
+      --rose:#ff2d6f;
+      --wine:#7b143a;
+      --violet:#7c3aed;
+      --gold:#f6c177;
+      --glow: 0 0 24px rgba(255,45,111,.28);
+      --glow2: 0 0 42px rgba(124,58,237,.18);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      color:var(--ink);
+      font-family: ui-serif, Georgia, "Times New Roman", Times, serif;
+      overflow-x:hidden;
+      background:
+        radial-gradient(1200px 700px at 20% 10%, rgba(124,58,237,.22), transparent 55%),
+        radial-gradient(1100px 800px at 85% 25%, rgba(255,45,111,.18), transparent 60%),
+        radial-gradient(900px 600px at 50% 85%, rgba(246,193,119,.10), transparent 55%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      position:relative;
+    }
+
+    /* subtle talavera-ish pattern overlay */
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:.12;
+      mix-blend-mode:screen;
+      background:
+        radial-gradient(circle at 12px 12px, rgba(246,193,119,.35) 2px, transparent 2.5px) 0 0/48px 48px,
+        radial-gradient(circle at 36px 36px, rgba(124,58,237,.35) 2px, transparent 2.5px) 0 0/48px 48px,
+        radial-gradient(circle at 12px 36px, rgba(255,45,111,.30) 1.5px, transparent 2px) 0 0/48px 48px,
+        radial-gradient(circle at 36px 12px, rgba(205,182,210,.22) 1.5px, transparent 2px) 0 0/48px 48px;
+      filter: blur(.2px);
+    }
+
+    /* dreamy fog */
+    .fog{
+      position:fixed;
+      inset:-40vh -40vw;
+      background:
+        radial-gradient(closest-side at 25% 30%, rgba(255,45,111,.12), transparent 60%),
+        radial-gradient(closest-side at 70% 55%, rgba(124,58,237,.14), transparent 62%),
+        radial-gradient(closest-side at 55% 85%, rgba(246,193,119,.10), transparent 60%);
+      filter: blur(40px);
+      opacity:.9;
+      animation:fogDrift 16s ease-in-out infinite alternate;
+      pointer-events:none;
+      z-index:0;
+    }
+    @keyframes fogDrift{
+      from{transform: translate3d(-2vw,-1vh,0) scale(1.05)}
+      to{transform: translate3d(2vw,1vh,0) scale(1.12)}
+    }
+
+    .wrap{
+      position:relative;
+      z-index:2;
+      min-height:100%;
+      display:grid;
+      place-items:center;
+      padding: clamp(18px, 4vw, 44px);
+    }
+
+    .card{
+      width:min(980px, 92vw);
+      border-radius: 28px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border:1px solid rgba(246,234,247,.14);
+      box-shadow: 0 18px 60px rgba(0,0,0,.55), var(--glow2);
+      overflow:hidden;
+      position:relative;
+    }
+
+    /* papel picado inspired header */
+    .banner{
+      position:relative;
+      padding: 18px 18px 0;
+    }
+    .papel{
+      display:flex;
+      gap:10px;
+      justify-content:center;
+      flex-wrap:wrap;
+      padding: 10px 8px 2px;
+      filter: drop-shadow(0 10px 12px rgba(0,0,0,.35));
+      opacity:.95;
+    }
+    .flag{
+      width: 78px;
+      height: 44px;
+      border-radius: 10px 10px 14px 14px;
+      background: linear-gradient(135deg, rgba(255,45,111,.35), rgba(124,58,237,.28));
+      border:1px solid rgba(246,234,247,.20);
+      position:relative;
+      overflow:hidden;
+    }
+    .flag::before{
+      content:"";
+      position:absolute;
+      inset:8px 10px 10px;
+      border-radius:10px;
+      border:1px dashed rgba(246,234,247,.28);
+      opacity:.7;
+    }
+    .flag::after{
+      content:"";
+      position:absolute;
+      left:0; right:0; bottom:-1px;
+      height:16px;
+      background:
+        radial-gradient(circle at 10px -2px, transparent 10px, rgba(0,0,0,0) 11px),
+        radial-gradient(circle at 30px -2px, transparent 10px, rgba(0,0,0,0) 11px),
+        radial-gradient(circle at 50px -2px, transparent 10px, rgba(0,0,0,0) 11px),
+        radial-gradient(circle at 70px -2px, transparent 10px, rgba(0,0,0,0) 11px);
+      mask:
+        radial-gradient(circle at 10px -2px, transparent 10px, #000 11px),
+        radial-gradient(circle at 30px -2px, transparent 10px, #000 11px),
+        radial-gradient(circle at 50px -2px, transparent 10px, #000 11px),
+        radial-gradient(circle at 70px -2px, transparent 10px, #000 11px);
+    }
+
+    .content{
+      padding: clamp(18px, 4vw, 44px);
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: clamp(18px, 4vw, 40px);
+      align-items:center;
+    }
+
+    @media (max-width: 860px){
+      .content{grid-template-columns:1fr;}
+    }
+
+    h1{
+      margin:0 0 12px;
+      font-size: clamp(34px, 5vw, 58px);
+      line-height: 1.02;
+      letter-spacing: .3px;
+      text-shadow: 0 10px 28px rgba(0,0,0,.65);
+    }
+
+    .subtitle{
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--muted);
+      font-size: clamp(14px, 1.7vw, 16px);
+      line-height: 1.6;
+      margin: 0 0 22px;
+      max-width: 62ch;
+    }
+
+    .pillrow{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin: 14px 0 18px;
+    }
+    .pill{
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing:.6px;
+      text-transform:uppercase;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border:1px solid rgba(246,234,247,.16);
+      background: rgba(0,0,0,.22);
+      box-shadow: var(--glow);
+      backdrop-filter: blur(8px);
+    }
+
+    .note{
+      background: rgba(0,0,0,.26);
+      border: 1px solid rgba(246,234,247,.12);
+      border-radius: 22px;
+      padding: 18px 18px 16px;
+      box-shadow: 0 14px 42px rgba(0,0,0,.45);
+      position:relative;
+      overflow:hidden;
+    }
+    .note::before{
+      content:"";
+      position:absolute;
+      inset:-60px;
+      background: radial-gradient(circle at 25% 20%, rgba(255,45,111,.20), transparent 55%),
+                  radial-gradient(circle at 70% 80%, rgba(124,58,237,.18), transparent 60%);
+      filter: blur(18px);
+      opacity:.8;
+    }
+    .note > *{position:relative; z-index:1;}
+
+    .pickup{
+      font-size: 18px;
+      line-height: 1.55;
+      margin: 0 0 10px;
+    }
+    .pickup b{color: var(--rose); text-shadow: var(--glow);}
+
+    .spanglish{
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: rgba(246,234,247,.92);
+      line-height: 1.7;
+      margin: 0 0 14px;
+    }
+
+    .buttons{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top: 16px;
+    }
+    button{
+      cursor:pointer;
+      border:0;
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font-weight: 700;
+      letter-spacing:.2px;
+      color: var(--ink);
+      background: rgba(255,255,255,.08);
+      border:1px solid rgba(246,234,247,.16);
+      box-shadow: 0 14px 40px rgba(0,0,0,.35);
+      transition: transform .15s ease, background .15s ease;
+      backdrop-filter: blur(10px);
+    }
+    button:hover{transform: translateY(-2px); background: rgba(255,255,255,.12)}
+    button:active{transform: translateY(0px) scale(.99)}
+
+    .primary{
+      background: linear-gradient(135deg, rgba(255,45,111,.45), rgba(124,58,237,.30));
+      border-color: rgba(255,45,111,.32);
+      box-shadow: 0 16px 48px rgba(255,45,111,.10), 0 18px 60px rgba(0,0,0,.45);
+    }
+
+    .side{
+      display:grid;
+      gap:14px;
+      align-content:center;
+    }
+
+    .seal{
+      width: min(360px, 78vw);
+      aspect-ratio: 1/1;
+      border-radius: 28px;
+      border:1px solid rgba(246,234,247,.14);
+      background:
+        radial-gradient(closest-side at 30% 30%, rgba(255,45,111,.18), transparent 60%),
+        radial-gradient(closest-side at 70% 65%, rgba(124,58,237,.20), transparent 62%),
+        linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,.15));
+      box-shadow: 0 20px 70px rgba(0,0,0,.55), var(--glow2);
+      display:grid;
+      place-items:center;
+      position:relative;
+      overflow:hidden;
+      margin-inline:auto;
+    }
+
+    .seal svg{width: 84%; height: 84%; filter: drop-shadow(0 20px 30px rgba(0,0,0,.55));}
+
+    .tiny{
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: rgba(205,182,210,.95);
+      font-size: 13px;
+      line-height: 1.6;
+      text-align:center;
+      padding: 0 10px 6px;
+    }
+
+    .footer{
+      padding: 16px 20px 20px;
+      border-top: 1px solid rgba(246,234,247,.10);
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+      align-items:center;
+      color: rgba(205,182,210,.9);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font-size: 12px;
+    }
+    .footer a{color: rgba(246,234,247,.92); text-decoration:none; border-bottom:1px dotted rgba(246,234,247,.35)}
+
+    /* Falling roses */
+    .rose{
+      position:fixed;
+      top:-12vh;
+      left:0;
+      width: 22px;
+      height: 22px;
+      z-index:1;
+      pointer-events:none;
+      opacity:.95;
+      filter: drop-shadow(0 10px 18px rgba(0,0,0,.55));
+      animation: fall linear forwards;
+    }
+    .rose svg{width:100%; height:100%}
+
+    @keyframes fall{
+      to{ transform: translate3d(var(--dx), 112vh, 0) rotate(var(--rot)); opacity: 0.95; }
+    }
+
+    /* sparkles */
+    .sparkle{
+      position:absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(246,234,247,.85);
+      box-shadow: 0 0 16px rgba(246,234,247,.55);
+      opacity:.0;
+      animation: twinkle 2.8s ease-in-out infinite;
+    }
+    @keyframes twinkle{
+      0%,100%{opacity:.0; transform: scale(.7)}
+      45%{opacity:.85; transform: scale(1)}
+    }
+
+    /* modal */
+    .modal{
+      position:fixed;
+      inset:0;
+      background: rgba(0,0,0,.62);
+      display:none;
+      place-items:center;
+      z-index:50;
+      padding: 22px;
+      backdrop-filter: blur(6px);
+    }
+    .modal[open]{display:grid;}
+    .modalCard{
+      width:min(620px, 94vw);
+      border-radius: 26px;
+      border:1px solid rgba(246,234,247,.16);
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(0,0,0,.22));
+      box-shadow: 0 24px 90px rgba(0,0,0,.65), var(--glow2);
+      padding: 20px;
+      position:relative;
+      overflow:hidden;
+    }
+    .modalCard::before{
+      content:"";
+      position:absolute;
+      inset:-80px;
+      background: radial-gradient(circle at 20% 25%, rgba(255,45,111,.22), transparent 55%),
+                  radial-gradient(circle at 75% 80%, rgba(124,58,237,.22), transparent 60%);
+      filter: blur(22px);
+      opacity:.85;
+    }
+    .modalCard > *{position:relative; z-index:1;}
+    .modalTitle{font-size: 28px; margin: 4px 0 10px;}
+    .modalText{font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; line-height:1.7; color: rgba(246,234,247,.92)}
+    .modalActions{display:flex; justify-content:flex-end; gap:10px; margin-top: 16px; flex-wrap:wrap;}
+
+    /* accessibility */
+    .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;}
+  </style>
+</head>
+<body>
+  <div class="fog" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <section class="card" role="region" aria-label="Galentine invitation">
+      <div class="banner" aria-hidden="true">
+        <div class="papel">
+          <div class="flag"></div><div class="flag"></div><div class="flag"></div><div class="flag"></div><div class="flag"></div>
+          <div class="flag"></div><div class="flag"></div><div class="flag"></div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div>
+          <h1>Hey sis…<br/>be my <span style="color: var(--rose); text-shadow: var(--glow)">Galentine</span>?</h1>
+          <p class="subtitle">
+            A little gothic, a little dreamy, very us. I made you a whole enchanted page because the love is real and the vibes are eternal.
+          </p>
+
+          <div class="pillrow" aria-label="Cute vibe tags">
+            <span class="pill">🖤 ethereal goth</span>
+            <span class="pill">🌹 rosas cayendo</span>
+            <span class="pill">✨ sister magic</span>
+            <span class="pill">💌 spanglish mode</span>
+          </div>
+
+          <div class="note" role="note" aria-label="Pick up line and message">
+            <p class="pickup">
+              Pick‑up line: <b>Are you a brujita?</b> Because you’ve been enchanting my life since day one.
+            </p>
+            <p class="spanglish">
+              Mira, hermana: este 14 de febrero quiero que seas mi Galentine. Let’s do something cute — cafecito, chisme, maybe un
+              little spooky selfie moment — y celebramos que we’re iconic together. Te amo un montón. 💘
+            </p>
+
+            <div class="buttons">
+              <button class="primary" id="yesBtn">Sí, obvio 💖</button>
+              <button id="planBtn">Plan it ✨</button>
+              <button id="moreBtn">One more surprise 🦇</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="side">
+          <div class="seal" aria-label="Goth rose emblem">
+            <!-- Rose + moon emblem SVG -->
+            <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <radialGradient id="g" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(200 160) rotate(90) scale(190)">
+                  <stop stop-color="#FF2D6F" stop-opacity="0.42"/>
+                  <stop offset="0.55" stop-color="#7C3AED" stop-opacity="0.18"/>
+                  <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+
+              <circle cx="200" cy="200" r="170" stroke="rgba(246,234,247,.18)" stroke-width="3"/>
+              <circle cx="200" cy="200" r="130" stroke="rgba(246,234,247,.12)" stroke-width="2"/>
+              <circle cx="200" cy="200" r="185" fill="url(#g)"/>
+
+              <!-- Moon -->
+              <path d="M270 110c-25 12-42 38-42 69 0 43 32 78 72 78 15 0 29-5 40-13-15 30-45 50-79 50-50 0-90-42-90-94 0-48 34-88 79-93z" fill="rgba(246,193,119,.26)" stroke="rgba(246,193,119,.35)" stroke-width="2"/>
+
+              <!-- Rose stem -->
+              <path d="M205 320c12-38 10-72-1-109-10-31-19-56-8-86" stroke="rgba(205,182,210,.72)" stroke-width="6" stroke-linecap="round"/>
+              <!-- Leaves -->
+              <path d="M206 266c-28 3-48-8-60-30 28-8 52-2 60 30z" fill="rgba(124,58,237,.25)" stroke="rgba(246,234,247,.18)"/>
+              <path d="M218 242c24 1 40-10 49-31-25-6-44 2-49 31z" fill="rgba(255,45,111,.22)" stroke="rgba(246,234,247,.18)"/>
+
+              <!-- Rose bloom -->
+              <path d="M205 95c18-12 42-6 55 10 12 15 11 37-4 52-18 18-50 18-72 2-18-13-18-43 21-64z" fill="rgba(255,45,111,.30)" stroke="rgba(246,234,247,.22)" stroke-width="2"/>
+              <path d="M190 118c10-18 35-24 52-10 10 8 15 22 9 36-10 24-46 27-61 8-6-7-8-20 0-34z" fill="rgba(255,45,111,.22)" stroke="rgba(246,234,247,.16)"/>
+              <path d="M210 120c10-8 22-6 30 3 7 8 6 20-2 28-10 10-28 10-40 1-9-7-10-22 12-32z" fill="rgba(246,234,247,.12)" stroke="rgba(246,234,247,.14)"/>
+
+              <!-- tiny stars -->
+              <path d="M92 148l6 10 11 2-8 8 2 11-10-6-10 6 2-11-8-8 11-2 6-10z" fill="rgba(246,234,247,.18)"/>
+              <path d="M318 290l4 6 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1 4-6z" fill="rgba(246,234,247,.16)"/>
+            </svg>
+
+            <!-- ambient sparkles -->
+            <div class="sparkle" style="top:18%; left:22%; animation-delay:.2s"></div>
+            <div class="sparkle" style="top:30%; left:72%; width:5px; height:5px; animation-delay:1.2s"></div>
+            <div class="sparkle" style="top:68%; left:18%; width:4px; height:4px; animation-delay:2.1s"></div>
+            <div class="sparkle" style="top:78%; left:68%; width:6px; height:6px; animation-delay:.8s"></div>
+          </div>
+
+          <div class="photoWrap" aria-label="Cute dolls image">
+            <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/4QBiRXhpZgAATU0AKgAAAAgABQESAAMAAAABAAEAAAEaAAUAAAABAAAASgEbAAUAAAABAAAAUgEoAAMAAAABAAIAAAExAAIAAAAhAAAAWodpAAQAAAABAAAAfAAAANABAACQAAAAAQAAAJABAAQAAAABAAAB2gAAAAD/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAGqAq4DASIAAhEBAxEB/8QAHQAAAQQDAQEAAAAAAAAAAAAABQYDBAEHCAIJCP/EAEAQAAIBAwMCBAQEBgkHAAAAAAECAwAEEQUSITEGE0FRYXEicYGRFCNCkaGxwdHwQlLh8BUjM1OSorJDU2PC0tP/xAAaAQACAwEBAAAAAAAAAAAAAAACAwABBAUG/8QAKREAAgICAgIBAgcAAAAAAAAAAAECEQMhEjFBBBMUImGBkaGx8QX/2gAMAwEAAhEDEQA/AO0oAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABR9j5tq9M1o0mMZzZ+Q9q0eP1l8K3ZVb0q9tY0gk7fGk7vZk+gqjXbS8T5q0qNwQ0pZ3xv1xv3zVv3xjvY1c1rVfQk2c3qv alt="Two gothic dolls with bows, soft dreamy vibe" style="width:100%; border-radius:18px; border:1px solid rgba(246,234,247,.16); box-shadow:0 18px 50px rgba(0,0,0,.55);" />
+            <p class="tiny" style="margin-top:10px">Let’s get a drink, poo 🥂<br/><span style="opacity:.9">¿Vamos por un drink y un chismecito? Yo invito 💋</span></p>
+          </div>
+
+          <p class="tiny">Tip: click <b>“Sí, obvio”</b> for extra roses. Click <b>“One more surprise”</b> for a secret note. 🕯️</p>
+        </aside>
+      </div>
+
+      <div class="footer">
+        <span>Made with 🖤 + 🌹 + un poquito de magia.</span>
+        <span>Change the message by editing the text in the HTML. <a href="#" id="toggleRoses">Toggle roses</a></span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modalCard">
+      <div class="modalTitle" id="modalTitle">Ayy stop 😭💘</div>
+      <div class="modalText" id="modalText"></div>
+      <div class="modalActions">
+        <button id="closeModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const ROSE_SVG = `
+      <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M33 10c7-4 15 1 18 7 3 6 1 13-4 17-6 5-16 6-24 1-7-4-9-15 10-25z" fill="rgba(255,45,111,.85)"/>
+        <path d="M26 18c4-6 13-7 18-2 3 3 4 8 2 12-4 8-16 9-21 3-2-2-3-7 1-13z" fill="rgba(255,45,111,.55)"/>
+        <path d="M32 30c2 8 1 14-2 22" stroke="rgba(205,182,210,.95)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M30 42c-6 1-11-2-14-8 6-2 12 0 14 8z" fill="rgba(124,58,237,.35)"/>
+      </svg>`;
+
+    let rosesOn = !prefersReducedMotion;
+    let roseTimer = null;
+
+    function rand(min, max){ return Math.random() * (max - min) + min; }
+
+    function spawnRose(intensity=1){
+      if(!rosesOn) return;
+      const r = document.createElement('div');
+      r.className = 'rose';
+      r.innerHTML = ROSE_SVG;
+
+      const startX = rand(0, window.innerWidth);
+      const drift = rand(-160, 160) + 'px';
+      const rot = rand(-220, 220) + 'deg';
+      const size = rand(14, 34);
+      const duration = rand(6.5, 12) / Math.max(.75, intensity);
+      const delay = rand(0, 0.6);
+
+      r.style.left = startX + 'px';
+      r.style.width = size + 'px';
+      r.style.height = size + 'px';
+      r.style.setProperty('--dx', drift);
+      r.style.setProperty('--rot', rot);
+      r.style.animationDuration = duration + 's';
+      r.style.animationDelay = delay + 's';
+      r.style.opacity = String(rand(.65, .98));
+
+      document.body.appendChild(r);
+      // cleanup
+      setTimeout(() => r.remove(), (duration + delay + 0.2) * 1000);
+    }
+
+    function startRoses(rateMs=220){
+      if(prefersReducedMotion) return;
+      stopRoses();
+      roseTimer = setInterval(() => {
+        // a few roses per tick keeps it lush but not too heavy
+        spawnRose(1);
+        if(Math.random() < 0.55) spawnRose(1);
+      }, rateMs);
+    }
+
+    function stopRoses(){
+      if(roseTimer) clearInterval(roseTimer);
+      roseTimer = null;
+    }
+
+    // modal helpers
+    const modal = document.getElementById('modal');
+    const modalText = document.getElementById('modalText');
+    const closeModal = document.getElementById('closeModal');
+
+    function openModal(title, text){
+      document.getElementById('modalTitle').textContent = title;
+      modalText.textContent = text;
+      modal.setAttribute('open','');
+      closeModal.focus();
+    }
+
+    function hideModal(){
+      modal.removeAttribute('open');
+    }
+
+    closeModal.addEventListener('click', hideModal);
+    modal.addEventListener('click', (e) => { if(e.target === modal) hideModal(); });
+    window.addEventListener('keydown', (e) => { if(e.key === 'Escape') hideModal(); });
+
+    // buttons
+    document.getElementById('yesBtn').addEventListener('click', () => {
+      openModal('Yesss 😭🖤', 'Ok period. That means: you + me + snacks + chisme + cute pics. I’m officially booking you as my Galentine.');
+      // rose burst
+      if(!prefersReducedMotion){
+        for(let i=0;i<22;i++) setTimeout(() => spawnRose(1.4), i*40);
+      }
+    });
+
+    document.getElementById('planBtn').addEventListener('click', () => {
+      const ideas = [
+        'Cafecito + pan dulce, then target run (obvio).',
+        'Movie night: romance + spooky palette cleanser.',
+        'Mini photoshoot: black fits, red lips, glowing vibes.',
+        'DIY: make little “amor propio” charm bracelets.'
+      ];
+      openModal('Plan vibes ✨', ideas[Math.floor(Math.random()*ideas.length)]);
+    });
+
+    document.getElementById('moreBtn').addEventListener('click', () => {
+      const secrets = [
+        'Secret message: You’re my forever bestie. Si el mundo se pone raro, tú eres mi casa. 🏠🖤',
+        'Secret message: If you bring the playlist, I’ll bring the treats. Trato hecho. 🤝🌹',
+        'Secret message: Te quiero tanto que te hice una lluvia de rosas en internet. That’s love. 🥲'
+      ];
+      openModal('Shhh 🦇', secrets[Math.floor(Math.random()*secrets.length)]);
+    });
+
+    document.getElementById('toggleRoses').addEventListener('click', (e) => {
+      e.preventDefault();
+      rosesOn = !rosesOn;
+      if(rosesOn) startRoses(); else stopRoses();
+    });
+
+    // start
+    if(rosesOn) startRoses();
+
+    // keep it responsive
+    window.addEventListener('resize', () => {
+      // nothing needed; roses spawn based on width
+    });
+  </script>
+</body>
+</html>
